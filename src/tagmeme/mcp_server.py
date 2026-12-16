@@ -209,3 +209,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     server = create_server(profiles_dir=args.profiles_dir)
     server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

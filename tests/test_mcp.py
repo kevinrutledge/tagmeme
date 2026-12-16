@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -79,3 +82,45 @@ def test_mcp_server_rejects_path_traversal_profile_name(tmp_path: Path) -> None:
 
     with pytest.raises(ToolError, match="Invalid profile name"):
         asyncio.run(call_invalid())
+
+
+def test_mcp_stdio_entrypoint_handles_jsonrpc_handshake(
+    tmp_path: Path,
+    fitted_profile: VoiceProfile,
+) -> None:
+    profiles_dir = tmp_path / "profiles"
+    save_profile(fitted_profile, profiles_dir / "stdio-demo.json")
+
+    messages = [
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "pytest", "version": "0.1.0"},
+            },
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+    ]
+    wire_input = "\n".join(json.dumps(msg) for msg in messages) + "\n"
+
+    completed = subprocess.run(
+        [sys.executable, "-m", "tagmeme.mcp_server", "--profiles-dir", str(profiles_dir)],
+        input=wire_input,
+        capture_output=True,
+        text=True,
+        timeout=15,
+        check=True,
+    )
+
+    response_lines = [line for line in completed.stdout.splitlines() if line.strip()]
+    parsed = [json.loads(line) for line in response_lines]
+    by_id = {msg["id"]: msg for msg in parsed if "id" in msg}
+
+    assert 1 in by_id
+    assert 2 in by_id
+    tool_names = {tool["name"] for tool in by_id[2]["result"]["tools"]}
+    assert tool_names == {"list_profiles", "inspect_features", "score_draft"}
