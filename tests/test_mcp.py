@@ -91,36 +91,45 @@ def test_mcp_stdio_entrypoint_handles_jsonrpc_handshake(
     profiles_dir = tmp_path / "profiles"
     save_profile(fitted_profile, profiles_dir / "stdio-demo.json")
 
-    messages = [
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-                "protocolVersion": "2025-03-26",
-                "capabilities": {},
-                "clientInfo": {"name": "pytest", "version": "0.1.0"},
-            },
+    init_msg = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+            "protocolVersion": "2025-03-26",
+            "capabilities": {},
+            "clientInfo": {"name": "pytest", "version": "0.1.0"},
         },
-        {"jsonrpc": "2.0", "method": "notifications/initialized"},
-        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
-    ]
-    wire_input = "\n".join(json.dumps(msg) for msg in messages) + "\n"
+    }
+    initialized_msg = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+    list_msg = {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
 
-    completed = subprocess.run(
+    # Drive the stdio handshake sequentially so stdin stays open until id=2 responds.
+    with subprocess.Popen(
         [sys.executable, "-m", "tagmeme.mcp_server", "--profiles-dir", str(profiles_dir)],
-        input=wire_input,
-        capture_output=True,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
-        timeout=15,
-        check=True,
-    )
+    ) as proc:
+        assert proc.stdin is not None and proc.stdout is not None
+        proc.stdin.write(json.dumps(init_msg) + "\n")
+        proc.stdin.flush()
+        init_line = proc.stdout.readline()
+        assert init_line.strip()
+        init_resp = json.loads(init_line)
+        assert init_resp["id"] == 1
 
-    response_lines = [line for line in completed.stdout.splitlines() if line.strip()]
-    parsed = [json.loads(line) for line in response_lines]
-    by_id = {msg["id"]: msg for msg in parsed if "id" in msg}
+        proc.stdin.write(json.dumps(initialized_msg) + "\n")
+        proc.stdin.write(json.dumps(list_msg) + "\n")
+        proc.stdin.flush()
+        list_line = proc.stdout.readline()
+        assert list_line.strip()
+        list_resp = json.loads(list_line)
+        assert list_resp["id"] == 2
+        tool_names = {tool["name"] for tool in list_resp["result"]["tools"]}
+        assert tool_names == {"list_profiles", "inspect_features", "score_draft"}
 
-    assert 1 in by_id
-    assert 2 in by_id
-    tool_names = {tool["name"] for tool in by_id[2]["result"]["tools"]}
-    assert tool_names == {"list_profiles", "inspect_features", "score_draft"}
+        proc.stdin.close()
+        proc.wait(timeout=15)
+        assert proc.returncode == 0
