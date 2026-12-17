@@ -349,6 +349,21 @@ def evaluate_referee_warnings(
         prior_structural = category_away_total(prior_deviations, "structural")
         current_structural = category_away_total(deviations, "structural")
 
+        prior_surface_count = sum(1 for item in prior_deviations if item.category == "surface")
+        current_surface_count = sum(1 for item in deviations if item.category == "surface")
+        prior_structural_count = sum(1 for item in prior_deviations if item.category == "structural")
+        current_structural_count = sum(1 for item in deviations if item.category == "structural")
+        surface_pct = (
+            round(100.0 * (current_surface - prior_surface) / prior_surface)
+            if prior_surface > ZERO_FLOOR
+            else 0
+        )
+        structural_pct = (
+            round(100.0 * (current_structural - prior_structural) / prior_structural)
+            if prior_structural > ZERO_FLOOR
+            else 0
+        )
+
         surface_drop = prior_surface - current_surface
         structural_drop = prior_structural - current_structural
         if (
@@ -365,8 +380,8 @@ def evaluate_referee_warnings(
                         "structural deviations."
                     ),
                     evidence=(
-                        f"surface_away: {prior_surface:.2f} -> {current_surface:.2f}",
-                        f"structural_away: {prior_structural:.2f} -> {current_structural:.2f}",
+                        f"surface_drift: {surface_pct:+d}% ({prior_surface_count} -> {current_surface_count} flags)",
+                        f"structural_drift: {structural_pct:+d}% ({prior_structural_count} -> {current_structural_count} flags)",
                     ),
                 )
             )
