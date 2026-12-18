@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="Tagmeme directional contrast axis and structural vs surface prose separation">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="429" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="32" y="34" class="mono" font-size="11" font-weight="600" fill="#1d4ed8">DETERMINISTIC SPACY STYLOMETRY · 14 FEATURES · 4.1 MS WARM LATENCY · ZERO LLM CALLS</text>
+  <text x="32" y="59" class="sans" font-size="18" font-weight="700" fill="#0b1220">Directional scoring separates target vs contrast prose and catches punctuation-only edits</text>
+  <text x="32" y="92" class="sans" font-size="13" font-weight="700" fill="#0b1220">A. Directional axis position (0.0 = contrast, 1.0 = target)</text>
+  <text x="32" y="110" class="sans" font-size="11" fill="#475569">Held-out AUROC = 1.00 on bundled benchmark; referee flags cosmetic edits</text>
+  <line x1="203.6" y1="128.0" x2="203.6" y2="336.0" stroke="#94a3b8" stroke-dasharray="3 3" />
+  <text x="203.6" y="352.0" text-anchor="middle" class="mono" font-size="9.5" fill="#64748b">0.0 contrast</text>
+  <line x1="312.4" y1="128.0" x2="312.4" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="312.4" y="352.0" text-anchor="middle" class="mono" font-size="9.5" fill="#64748b">0.5</text>
+  <line x1="421.3" y1="128.0" x2="421.3" y2="336.0" stroke="#94a3b8" stroke-dasharray="3 3" />
+  <text x="421.3" y="352.0" text-anchor="middle" class="mono" font-size="9.5" fill="#64748b">1.0 target</text>
+  <text x="150.0" y="165.7" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Held-out target</text>
+  <line x1="203.6" y1="162.7" x2="382.1" y2="162.7" stroke="#047857" stroke-width="4" stroke-linecap="round" />
+  <circle cx="382.1" cy="162.7" r="6" fill="#047857" stroke="#ffffff" stroke-width="1.5" />
+  <text x="372.1" y="153.7" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#047857">+0.82</text>
+  <text x="164.0" y="182.7" class="sans" font-size="10" fill="#475569">Clean structural match (Burrows 0.53)</text>
+  <text x="150.0" y="235.0" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Surface-only edit</text>
+  <line x1="203.6" y1="232.0" x2="234.0" y2="232.0" stroke="#d97706" stroke-width="4" stroke-linecap="round" />
+  <circle cx="234.0" cy="232.0" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+  <text x="244.0" y="223.0" text-anchor="start" class="mono" font-size="10.5" font-weight="700" fill="#d97706">+0.14</text>
+  <text x="164.0" y="252.0" class="sans" font-size="10" fill="#475569">Referee flags surface_only (Burrows 1.41)</text>
+  <text x="150.0" y="304.3" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#0b1220">Held-out contrast</text>
+  <line x1="203.6" y1="301.3" x2="188.3" y2="301.3" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <circle cx="188.3" cy="301.3" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+  <text x="198.3" y="292.3" text-anchor="start" class="mono" font-size="10.5" font-weight="700" fill="#dc2626">-0.07</text>
+  <text x="164.0" y="321.3" class="sans" font-size="10" fill="#475569">Dense abstract prose (Burrows 1.79)</text>
+  <line x1="484" y1="86" x2="484" y2="372" stroke="#e2e8f0" />
+  <text x="508" y="92" class="sans" font-size="13" font-weight="700" fill="#0b1220">B. Structural vs surface means (profiles/technical-demo.json)</text>
+  <rect x="508" y="101" width="10" height="10" rx="2" fill="#047857" />
+  <text x="523" y="110" class="sans" font-size="11" fill="#475569">Target prose</text>
+  <rect x="608" y="101" width="10" height="10" rx="2" fill="#94a3b8" />
+  <text x="623" y="110" class="sans" font-size="11" fill="#475569">Contrast prose</text>
+  <line x1="660.0" y1="128.0" x2="660.0" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="660.0" y="352.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">0</text>
+  <line x1="721.0" y1="128.0" x2="721.0" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="721.0" y="352.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">10</text>
+  <line x1="781.9" y1="128.0" x2="781.9" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="781.9" y="352.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">20</text>
+  <line x1="842.9" y1="128.0" x2="842.9" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="842.9" y="352.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">30</text>
+  <line x1="903.8" y1="128.0" x2="903.8" y2="336.0" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="903.8" y="352.0" text-anchor="middle" class="mono" font-size="10" fill="#64748b">40</text>
+  <line x1="660.0" y1="128.0" x2="660.0" y2="336.0" stroke="#cbd5e1" />
+  <text x="650.0" y="151.8" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#0b1220">Nominalizations / 100w</text>
+  <text x="650.0" y="163.8" text-anchor="end" class="mono" font-size="9" fill="#1d4ed8">structural</text>
+  <rect x="660.0" y="136.3" width="8.7" height="11.0" rx="2" fill="#047857" />
+  <text x="673.7" y="145.8" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">1.4</text>
+  <rect x="660.0" y="150.3" width="234.6" height="11.0" rx="2" fill="#94a3b8" />
+  <text x="899.6" y="159.8" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">38.5</text>
+  <text x="650.0" y="193.4" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#0b1220">Concrete anchors / 100w</text>
+  <text x="650.0" y="205.4" text-anchor="end" class="mono" font-size="9" fill="#1d4ed8">structural</text>
+  <rect x="660.0" y="177.9" width="102.6" height="11.0" rx="2" fill="#047857" />
+  <text x="767.6" y="187.4" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">16.8</text>
+  <rect x="660.0" y="191.9" width="2.0" height="11.0" rx="2" fill="#94a3b8" />
+  <text x="667.0" y="201.4" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">0.0</text>
+  <text x="650.0" y="235.0" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#0b1220">Sentence length SD</text>
+  <text x="650.0" y="247.0" text-anchor="end" class="mono" font-size="9" fill="#1d4ed8">structural</text>
+  <rect x="660.0" y="219.5" width="41.8" height="11.0" rx="2" fill="#047857" />
+  <text x="706.8" y="229.0" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">6.9</text>
+  <rect x="660.0" y="233.5" width="11.6" height="11.0" rx="2" fill="#94a3b8" />
+  <text x="676.6" y="243.0" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">1.9</text>
+  <text x="650.0" y="276.6" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#0b1220">Mean sentence words</text>
+  <text x="650.0" y="288.6" text-anchor="end" class="mono" font-size="9" fill="#1d4ed8">structural</text>
+  <rect x="660.0" y="261.1" width="78.6" height="11.0" rx="2" fill="#047857" />
+  <text x="743.6" y="270.6" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">12.9</text>
+  <rect x="660.0" y="275.1" width="142.6" height="11.0" rx="2" fill="#94a3b8" />
+  <text x="807.6" y="284.6" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">23.4</text>
+  <text x="650.0" y="318.2" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#0b1220">Em dashes / 100w</text>
+  <text x="650.0" y="330.2" text-anchor="end" class="mono" font-size="9" fill="#d97706">surface</text>
+  <rect x="660.0" y="302.7" width="2.0" height="11.0" rx="2" fill="#047857" />
+  <text x="667.0" y="312.2" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">0.0</text>
+  <rect x="660.0" y="316.7" width="24.4" height="11.0" rx="2" fill="#94a3b8" />
+  <text x="689.4" y="326.2" class="mono" font-size="9.5" font-weight="600" fill="#0b1220">4.0</text>
+  <line x1="32" y1="388" x2="928" y2="388" stroke="#e2e8f0" />
+  <text x="32" y="410" class="sans" font-size="11.5" fill="#475569"><tspan font-weight="700" fill="#0b1220">Method: </tspan>Held-out directional axis positions on the 10-document demo profile (left), paired with per-1,000-word structural and surface rates (right).</text>
+</svg>
