@@ -36,7 +36,7 @@ Measured on the bundled synthetic benchmark (`profiles/technical-demo.json`, fit
 | Check | Measured Result | What It Means |
 | --- | ---: | --- |
 | Held-out directional separation | **1.00 AUROC** | Every held-out target draft projects strictly above every held-out contrast draft |
-| Held-out target vs contrast axis | **+0.82** vs **-0.07** | Target lands near `1.0` (`Burrows 0.532`, `Cosine 0.381`); contrast lands near `0.0` (`1.788`, `1.923`) |
+| Held-out target vs contrast axis | **+0.82** vs **-0.07** | Target lands near `1.0` (`Burrows 0.532`, `Cosine 0.381`) while contrast lands near `0.0` (`1.788`, `1.923`) |
 | Warm scoring latency | **~4.1 ms / draft** | Fast enough to run on every save or edit with zero API cost (`en_core_web_sm`) |
 | Revision referee | **5 deterministic checks** | Flags `surface_only`, `variance_collapsed`, `flattened_to_mean`, `over_corrected`, `insufficient_change` |
 
@@ -45,7 +45,7 @@ Measured on the bundled synthetic benchmark (`profiles/technical-demo.json`, fit
 ## 4. Expound & Collaborate (Failure Modes & Where to Zoom In)
 
 - **Anti-gaming revision checks:** Passing `--prior original.md` compares structural vs surface movement separately, catching edits that delete dashes while leaving nominalizations untouched.
-- **Numerical hygiene under strict warnings:** Computing Welch-Satterthwaite statistics directly with an explicit variance floor eliminated SciPy cancellation warnings on zero-variance punctuation columns so the suite passes under `pytest -W error` ([src/tagmeme/profile.py](src/tagmeme/profile.py)).
+- **Numerical hygiene under strict warnings:** Computing Welch-Satterthwaite statistics directly with an explicit variance floor eliminated SciPy cancellation warnings on constant punctuation columns so the suite passes under `pytest -W error` ([src/tagmeme/profile.py](src/tagmeme/profile.py)).
 - **Read-only MCP security boundary:** `tagmeme-mcp` exposes three strictly local, read-only tools (`list_profiles`, `inspect_features`, `score_draft`) with `read_only_hint=True` and path-traversal validation ([src/tagmeme/mcp_server.py](src/tagmeme/mcp_server.py)).
 - **Zoom in together:**
   - Interactive browser analyzer (live surface-only referee): [krutledge.com/apps/tagmeme/](https://krutledge.com/apps/tagmeme/)
