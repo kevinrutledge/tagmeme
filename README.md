@@ -29,7 +29,11 @@ Instead of scoring prose with another opaque model, `tagmeme` compares a draft d
 
 ## 3. Presentable Evidence
 
-![Tagmeme directional axis separation and structural vs surface feature means](docs/figures/directional-axis-and-referee.svg)
+<p align="center">
+  <img src="docs/figures/directional-axis-and-referee.svg" alt="Tagmeme directional contrast axis separation and structural vs. surface feature means" width="820" />
+  <br />
+  <em>Fig. 1. Held-out target vs. contrast projection along the directional stylometric axis (left) and standardized z-score separation across structural and surface features (right).</em>
+</p>
 
 Measured on the bundled synthetic benchmark (`profiles/technical-demo.json`, fitted on 5 target + 5 contrast drafts and checked on held-out drafts):
 
